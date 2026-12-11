@@ -4,6 +4,15 @@
 알레르기 성분을 고르면 그 성분이 들어간 메뉴를 빼고 안전한 메뉴만 보여 주고,
 장바구니에 담아 영수증까지 출력하는 프로그램입니다.
 
+담당	파일	브랜치 이름
+김준서	allergy.c	feature/allergy
+윤완	menu_data.c	feature/menu-data
+추민경	filter.c	feature/filter
+한찬승	cart.c	feature/cart
+추민경	payment.c	feature/payment
+팀원 전원	sort.c	feature/sort
+팀원 전원	main.c	feature/main
+팀원 전원	util.c	feature/util
 ## 담당자별 파일
 
 | 담당 | 파일 | 기능 (제안서 기능 번호) |
