@@ -86,7 +86,7 @@ int  calc_total(const Cart* cart);
 void write_receipt(FILE* out, const Cart* cart);
 int  save_receipt(const Cart* cart, const char* filename);
 
-/* ---------- F6 메뉴 정렬 : sort.c (팀원 전원) ---------- */
+/* ---------- F6 메뉴 정렬 : sort.c (팀원 전원) ---------- *///
 int  choose_view(void);
 void sort_by_price(Menu* list[], int count, int ascending);
 void sort_by_category(Menu* list[], int count);
