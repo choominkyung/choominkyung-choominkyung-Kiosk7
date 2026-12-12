@@ -34,13 +34,14 @@ int filter_safe_menus(Menu menus[], int count, const int selected[], Menu* safe[
     return safe_count;
 }
 
-/* 메뉴 목록을 "1. 아메리카노 ........ 3,000원" 형태로 출력한다.
+/* 메뉴 목록을 "1. 아메리카노 ........ 3,000원  (남은 수량 30개)" 형태로 출력한다.
+   남은 수량은 장바구니에 이미 담은 만큼 빼고 보여 주고, 0개면 '품절'로 표시한다.
    카테고리별 보기이면 카테고리가 바뀔 때마다 제목을 붙인다. */
-void print_menu_list(Menu* list[], int count, int view)
+void print_menu_list(Menu* list[], int count, int view, const Cart* cart)
 {
     char head[NAME_LEN + 16];
     char price[16];
-    int i, width;
+    int i, width, left;
 
     for (i = 0; i < count; i++) {
         if (view == VIEW_CATEGORY &&
@@ -55,6 +56,12 @@ void print_menu_list(Menu* list[], int count, int view)
         if (width < display_width(head) + 2)
             width = display_width(head) + 2;
         print_padded(stdout, head, width, '.');
-        printf(" %s원\n", price);
+        printf(" %s원", price);
+
+        left = list[i]->stock - cart_quantity_of(cart, list[i]);   /* F4(cart.c)의 함수 */
+        if (left > 0)
+            printf("  (남은 수량 %d개)\n", left);
+        else
+            printf("  (품절)\n");
     }
 }
