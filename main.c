@@ -6,10 +6,10 @@
  *   준비    menu.txt에서 메뉴와 남은 수량 읽기   F2 menu_data.c (윤완)
  *   손님마다 아래 STEP 1~4를 반복한다 (주문 번호 1번, 2번, ...)
  *   STEP 1  알레르기 성분 선택                   F1 allergy.c   (김준서)
- *   STEP 2  안전 메뉴 필터링 + 정렬              F3 filter.c    (추민경), F6 sort.c (팀원 전원)
+ *   STEP 2  안전 메뉴 필터링 + 정렬              F3 filter.c    (추민경), F6 sort.c (추민경)
  *   STEP 3  메뉴 선택 · 장바구니                 F4 cart.c      (한찬승)
  *   STEP 4  결제 · 영수증                        F5 payment.c   (추민경)
- *           주문 접수 · 남은 수량 안내           F7 order.c     (팀원 전원)
+ *           주문 접수 · 남은 수량 안내           F7 order.c     (추민경)
  *   영업 종료  받은 주문 수, 매출, 남은 수량 출력  F7 order.c
  */
 #include "kiosk.h"
