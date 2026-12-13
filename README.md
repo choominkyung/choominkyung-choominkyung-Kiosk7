@@ -14,9 +14,9 @@
 | 추민경 | filter.c | F3 알레르기 메뉴 필터링 (남은 수량·품절 표시) |
 | 한찬승 | cart.c | F4 메뉴 선택 및 장바구니 (남은 수량 확인) |
 | 추민경 | payment.c | F5 결제 및 영수증 출력 (주문 번호 표시) |
-| 팀원 전원 | sort.c | F6 메뉴 정렬 (가격순 정렬, 카테고리별 분류) |
-| 팀원 전원 | order.c | F7 주문 접수 및 남은 수량 안내 (추가 기능) |
-| 팀원 전원 | main.c, util.c, kiosk.h | 전체 흐름, 공통 함수, 상수·구조체 정의 |
+| 추민경 | sort.c | F6 메뉴 정렬 (가격순 정렬, 카테고리별 분류) |
+| 추민경 | order.c | F7 주문 접수 및 남은 수량 안내 (추가 기능) |
+| 추민경 | main.c, util.c, kiosk.h | 전체 흐름, 공통 함수, 상수·구조체 정의 |
 
 ### 사람별 함수
 
@@ -46,14 +46,14 @@
 - write_receipt() : 주문 번호가 적힌 영수증 출력 (화면과 파일에 같은 함수를 씀)
 - save_receipt() : 영수증을 receipt.txt에 저장 (프로그램을 켠 뒤 받은 주문이 차례로 쌓임)
 
-**팀원 전원 - order.c (F7 주문 접수 및 남은 수량 안내)**
+**추민경 - order.c (F7 주문 접수 및 남은 수량 안내)**
 - complete_order() : 주문 번호 안내, 주문한 만큼 남은 수량 줄이기 (포인터로 메뉴 값 수정)
 - count_in_stock() : 남은 수량이 있는 메뉴 수 (모두 품절이면 주문을 받지 않음)
 - ask_next_order() : 다음 손님 주문 / 남은 수량 보기 / 영업 종료 선택
 - print_stock_report() : 전체 메뉴의 남은 수량 표
 - print_day_summary() : 영업 종료 때 받은 주문 수, 총 매출, 남은 수량 출력
 
-**팀원 전원 - sort.c, main.c, util.c, kiosk.h**
+**추민경 - sort.c, main.c, util.c, kiosk.h**
 - choose_view(), sort_by_price(), sort_by_category() : 보기 방식 선택과 정렬 (버블 정렬, 포인터 교환)
 - main(), serve_customer() : 손님마다 STEP 1~4를 반복하는 전체 흐름
 - read_int(), read_line(), display_width(), format_price() : 입력 검사, 한글 칸 맞춤, 가격 쉼표 표시

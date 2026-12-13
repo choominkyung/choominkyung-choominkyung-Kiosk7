@@ -28,6 +28,8 @@
 #define NAME_LEN        64          /* 메뉴 이름 최대 길이 (바이트) */
 #define CATEGORY_LEN    32          /* 카테고리 이름 최대 길이 (바이트) */
 #define MAX_QUANTITY    99          /* 한 메뉴를 담을 수 있는 최대 수량 */
+#define MAX_STOCK      999          /* menu.txt에 적을 수 있는 최대 남은 수량 */
+#define DEFAULT_STOCK   10          /* menu.txt에 남은 수량이 없을 때 쓰는 값 */
 #define LINE_LEN       256          /* 입력 한 줄, 파일 한 줄 최대 길이 */
 
 #define MENU_FILE      "menu.txt"       /* 메뉴 데이터 파일 */
@@ -45,6 +47,7 @@ typedef struct {
     char name[NAME_LEN];            /* 메뉴 이름 */
     char category[CATEGORY_LEN];    /* 카테고리 (음료, 디저트, 식사) */
     int  price;                     /* 가격 (원) */
+    int  stock;                     /* 남은 수량 (0이면 품절) */
     int  allergy[ALLERGY_COUNT];    /* 들어 있는 알레르기 성분 (1 = 들어 있음) */
 } Menu;
 
@@ -72,10 +75,11 @@ int  load_menus(const char* filename, Menu menus[], int max_count);
 /* ---------- F3 알레르기 메뉴 필터링 : filter.c (추민경) ---------- */
 int  is_safe_menu(const Menu* menu, const int selected[]);
 int  filter_safe_menus(Menu menus[], int count, const int selected[], Menu* safe[]);
-void print_menu_list(Menu* list[], int count, int view);
+void print_menu_list(Menu* list[], int count, int view, const Cart* cart);
 
 /* ---------- F4 메뉴 선택 및 장바구니 : cart.c (한찬승) ---------- */
 void cart_init(Cart* cart);
+int  cart_quantity_of(const Cart* cart, const Menu* menu);
 int  cart_add(Cart* cart, Menu* menu, int quantity);
 void cart_print(const Cart* cart);
 void take_orders(Cart* cart, Menu* list[], int count, int view);
@@ -83,14 +87,21 @@ void cart_free(Cart* cart);
 
 /* ---------- F5 결제 및 영수증 출력 : payment.c (추민경) ---------- */
 int  calc_total(const Cart* cart);
-void write_receipt(FILE* out, const Cart* cart);
-int  save_receipt(const Cart* cart, const char* filename);
+void write_receipt(FILE* out, const Cart* cart, int order_no);
+int  save_receipt(const Cart* cart, const char* filename, int order_no);
 
-/* ---------- F6 메뉴 정렬 : sort.c (팀원 전원) ---------- *///
+/* ---------- F6 메뉴 정렬 : sort.c (팀원 전원) ---------- */
 int  choose_view(void);
 void sort_by_price(Menu* list[], int count, int ascending);
 void sort_by_category(Menu* list[], int count);
 void sort_menus(Menu* list[], int count, int view);
+
+/* ---------- F7 주문 접수 및 남은 수량 안내 : order.c (팀원 전원) ---------- */
+int  count_in_stock(Menu* list[], int count);
+void complete_order(Cart* cart, int order_no);
+void print_stock_report(Menu menus[], int count);
+int  ask_next_order(Menu menus[], int count);
+void print_day_summary(int order_count, int total_sales, Menu menus[], int menu_count);
 
 /* ---------- 공통 보조 함수 : util.c (팀원 전원) ---------- */
 void setup_console(void);

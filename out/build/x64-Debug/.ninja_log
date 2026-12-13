@@ -1,0 +1,11 @@
+# ninja log v7
+34	426	8188260783243108	CMakeFiles/kiosk.dir/allergy.c.obj	7f0b5baae34935d0
+21	913	8188260783118324	CMakeFiles/kiosk.dir/util.c.obj	27c858cbd9b7ac08
+77	300	8188260983079642	CMakeFiles/kiosk.dir/payment.c.obj	6a7b6069133e8446
+96	337	8188260983267539	CMakeFiles/kiosk.dir/sort.c.obj	fc9215f08e9ad6e3
+57	263	8188262779903613	CMakeFiles/kiosk.dir/filter.c.obj	dcb1c585da1263de
+32	268	8188262779582555	CMakeFiles/kiosk.dir/main.c.obj	eef350b82ef708b1
+44	281	8188262779762427	CMakeFiles/kiosk.dir/menu_data.c.obj	6a1c58d2d6e241b4
+69	290	8188262780012848	CMakeFiles/kiosk.dir/cart.c.obj	6a95c763ac0bb1af
+87	296	8188262780184462	CMakeFiles/kiosk.dir/order.c.obj	84237af3143b0f5c
+298	1020	8188262782303586	kiosk.exe	59a3a84719bdf413
